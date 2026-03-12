@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALDUCA, S.R.L. — Soluciones en Ingeniería & Arquitectura</title>
+  <meta name="description" content="Constructora dominicana especializada en diseño y construcción desde 2008. Construcciones civiles, diseño arquitectónico, estructuras metálicas y más." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #06227d;
+      --blue-dark: #041a5e;
+      --blue-mid: #0a35b0;
+      --blue-light: rgba(6,34,125,0.09);
+      --blue-border: rgba(6,34,125,0.2);
+      --dark: #040e28;
+      --dark-nav: rgba(4,8,24,0.88);
+      --white: #ffffff;
+      --bg: #ffffff;
+      --bg-2: #f0f4fc;
+      --text: #0c1535;
+      --text-muted: rgba(12,21,53,0.5);
+      --text-mid: rgba(12,21,53,0.72);
+      --border: rgba(6,34,125,0.1);
+      --border-dark: rgba(255,255,255,0.09);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      padding: 20px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: transparent;
+      transition: background 0.3s, padding 0.3s;
+    }
+
+    nav.scrolled {
+      padding: 14px 48px;
+      background: rgba(255,255,255,0.96);
+      box-shadow: 0 1px 0 var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    nav.scrolled .nav-links a { color: var(--text-mid); }
+    nav.scrolled .nav-links a:hover { color: var(--blue); }
+    nav.scrolled .nav-logo { color: var(--text); }
+    nav.scrolled .nav-logo span { color: var(--blue); }
+    nav.scrolled .hamburger span { background: var(--text); }
+
+    .nav-logo {
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .nav-logo span { color: #6fa3ff; transition: color 0.3s; }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: #ffffff; }
+
+    .nav-cta {
+      background: var(--white) !important;
+      color: var(--blue) !important;
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-weight: 700 !important;
+      transition: background 0.2s !important;
+    }
+
+    nav.scrolled .nav-cta {
+      background: var(--blue) !important;
+      color: var(--white) !important;
+    }
+
+    nav.scrolled .nav-cta:hover { background: var(--blue-dark) !important; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 6px;
+      z-index: 201;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* Mobile menu overlay */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--blue);
+      z-index: 190;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      transition: opacity 0.2s;
+    }
+
+    .mobile-menu a:hover { opacity: 0.7; }
+
+    .mobile-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 2rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 140px 80px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(6,34,125,0.75) 0%, rgba(4,8,40,0.55) 60%, transparent 100%),
+        linear-gradient(to bottom, rgba(4,14,40,0.3) 0%, rgba(4,14,40,0.6) 70%, rgba(4,14,40,0.9) 100%),
+        url('https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=1800&q=90') center/cover no-repeat;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 7px 16px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: #6fa3ff;
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin-bottom: 24px;
+      color: var(--white);
+    }
+
+    h1 em {
+      font-style: normal;
+      color: #6fa3ff;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.7);
+      max-width: 520px;
+      margin-bottom: 44px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--white);
+      color: var(--blue);
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover { background: #e8f0ff; transform: translateY(-2px); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.35);
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+
+    .btn-secondary:hover { border-color: rgba(255,255,255,0.8); background: rgba(255,255,255,0.08); transform: translateY(-2px); }
+
+    .hero-stats {
+      position: absolute;
+      bottom: 60px;
+      right: 80px;
+      display: flex;
+      gap: 48px;
+      z-index: 1;
+    }
+
+    .stat { text-align: center; }
+
+    .stat-number {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: #6fa3ff;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+    }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 100px 80px; }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      line-height: 1.75;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--bg-2);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-image-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .about-img {
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(6,34,125,0.12);
+    }
+
+    .about-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-img:first-child {
+      grid-column: 1 / 3;
+      height: 260px;
+    }
+
+    .about-img:not(:first-child) { height: 190px; }
+
+    .about-text .section-subtitle { max-width: 100%; }
+
+    .about-pillars {
+      display: flex;
+      gap: 32px;
+      margin-top: 40px;
+    }
+
+    .pillar {
+      border-left: 2px solid var(--blue);
+      padding-left: 16px;
+    }
+
+    .pillar-number {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--blue);
+      line-height: 1;
+    }
+
+    .pillar-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--bg); }
+
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 56px;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .service-card {
+      background: var(--bg-2);
+      padding: 40px 36px;
+      transition: background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--blue);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+
+    .service-card:hover { background: #e4ecff; }
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--blue-light);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      font-size: 1.4rem;
+    }
+
+    .service-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .service-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--blue); padding-bottom: 120px; }
+
+    #projects .section-label { color: #6fa3ff; }
+    #projects .section-title { color: var(--white); }
+
+    .projects-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 56px;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 4/3;
+      background: rgba(255,255,255,0.08);
+      cursor: pointer;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+      display: block;
+    }
+
+    .project-card:hover img { transform: scale(1.06); }
+
+    .project-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(4,14,40,0.9) 0%, transparent 55%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+    }
+
+    .project-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #6fa3ff;
+      margin-bottom: 6px;
+    }
+
+    .project-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    /* ── CLIENTS ── */
+    #clients { background: var(--bg-2); }
+
+    .clients-header { margin-bottom: 56px; }
+
+    .clients-track {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .clients-track::before,
+    .clients-track::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 100px;
+      z-index: 2;
+    }
+
+    .clients-track::before { left: 0; background: linear-gradient(to right, var(--bg-2), transparent); }
+    .clients-track::after { right: 0; background: linear-gradient(to left, var(--bg-2), transparent); }
+
+    .clients-list {
+      display: flex;
+      animation: scroll 24s linear infinite;
+      width: max-content;
+    }
+
+    .clients-list:hover { animation-play-state: paused; }
+
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .client-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 44px;
+      flex-shrink: 0;
+    }
+
+    .client-item img {
+      height: 44px;
+      width: auto;
+      max-width: 140px;
+      object-fit: contain;
+      filter: grayscale(100%) opacity(0.55);
+      transition: filter 0.3s;
+    }
+
+    .client-item img:hover { filter: grayscale(0%) opacity(1); }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--blue);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    #contact .section-label { color: #6fa3ff; }
+    #contact .section-title { color: var(--white); }
+    #contact .section-subtitle { color: rgba(255,255,255,0.65); margin-bottom: 48px; }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .contact-item-label {
+      font-size: 0.72rem;
+      color: #6fa3ff;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .contact-item-value {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    input, textarea, select {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--white);
+      padding: 13px 16px;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.3); }
+    input:focus, textarea:focus, select:focus { border-color: rgba(255,255,255,0.5); }
+
+    textarea { resize: vertical; min-height: 120px; }
+
+    select option { background: var(--blue-dark); }
+
+    .form-submit {
+      background: var(--white);
+      color: var(--blue);
+      border: none;
+      padding: 15px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    .form-submit:hover { background: #e8f0ff; transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 36px 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-logo {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--white);
+    }
+
+    .footer-logo span { color: #6fa3ff; }
+
+    .footer-copy {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.3);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: #6fa3ff; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      nav { padding: 18px 24px; }
+      nav.scrolled { padding: 14px 24px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      section { padding: 70px 24px; }
+
+      #hero { padding: 120px 24px 70px; }
+      .hero-stats { position: static; margin-top: 48px; gap: 28px; justify-content: flex-start; }
+
+      #about { grid-template-columns: 1fr; gap: 40px; }
+      .about-image-grid { display: none; }
+
+      .services-grid { grid-template-columns: 1fr; gap: 2px; }
+
+      .projects-grid { grid-template-columns: 1fr 1fr; }
+
+      #contact { grid-template-columns: 1fr; gap: 48px; }
+
+      footer { padding: 28px 24px; flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 600px) {
+      .projects-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .about-pillars { gap: 20px; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">ALD<span>U</span>CA</a>
+  <ul class="nav-links">
+    <li><a href="#about">Nosotros</a></li>
+    <li><a href="#services">Servicios</a></li>
+    <li><a href="#projects">Proyectos</a></li>
+    <li><a href="#clients">Clientes</a></li>
+    <li><a href="#contact" class="nav-cta">Contacto</a></li>
+  </ul>
+  <button class="hamburger" aria-label="Abrir menú" id="hamburgerBtn">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose" aria-label="Cerrar">×</button>
+  <a href="#about" class="mobile-link">Nosotros</a>
+  <a href="#services" class="mobile-link">Servicios</a>
+  <a href="#projects" class="mobile-link">Proyectos</a>
+  <a href="#clients" class="mobile-link">Clientes</a>
+  <a href="#contact" class="mobile-link">Contacto</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Empresa Familiar · Desde 2008</div>
+    <h1>Soluciones en<br /><em>Ingeniería</em> &<br />Arquitectura</h1>
+    <p class="hero-sub">Construimos con pasión, precisión y más de 15 años de experiencia en la República Dominicana. Desde obras civiles hasta diseño arquitectónico de alto nivel.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">Ver Proyectos</a>
+      <a href="#contact" class="btn-secondary">Solicitar Presupuesto</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-number">+15</div>
+      <div class="stat-label">Años de experiencia</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">+80</div>
+      <div class="stat-label">Proyectos completados</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">+30</div>
+      <div class="stat-label">Clientes satisfechos</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-image-grid">
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&q=90" alt="Construcción ALDUCA" />
+    </div>
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=500&q=90" alt="Arquitectura" />
+    </div>
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1590725140246-20acddc1ec6d?w=500&q=90" alt="Ingeniería" />
+    </div>
+  </div>
+  <div class="about-text">
+    <p class="section-label">Sobre ALDUCA</p>
+    <h2 class="section-title">Empresa familiar con pasión por construir</h2>
+    <p class="section-subtitle">Fundada en 2008, ALDUCA, S.R.L. es una empresa dominicana de ingeniería y arquitectura que ha transformado el paisaje urbano del país con proyectos civiles, comerciales e industriales de alto estándar. Trabajamos con la disciplina de una gran empresa y la cercanía de una empresa familiar.</p>
+    <div class="about-pillars">
+      <div class="pillar">
+        <div class="pillar-number">2008</div>
+        <div class="pillar-label">Año de fundación</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-number">5</div>
+        <div class="pillar-label">Líneas de servicio</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-number">100%</div>
+        <div class="pillar-label">Dominicana</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <div>
+      <p class="section-label">Lo que hacemos</p>
+      <h2 class="section-title">Nuestros Servicios</h2>
+    </div>
+    <p class="section-subtitle" style="max-width:360px; font-size:0.95rem;">Cubrimos cada etapa del proceso constructivo, desde el diseño hasta la entrega final.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🏗️</div>
+      <h3 class="service-title">Construcciones Civiles</h3>
+      <p class="service-desc">Obras civiles de cualquier escala, desde infraestructura urbana hasta remodelaciones residenciales y comerciales con los más altos estándares.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📐</div>
+      <h3 class="service-title">Diseño Arquitectónico</h3>
+      <p class="service-desc">Creamos espacios que combinan funcionalidad y estética, siempre alineados con las tendencias actuales y las necesidades del cliente.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏭</div>
+      <h3 class="service-title">Construcciones Ligeras</h3>
+      <p class="service-desc">Naves industriales y complejos comerciales con sistemas constructivos modernos, rápidos y de alta eficiencia estructural.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🪟</div>
+      <h3 class="service-title">Estructuras Metálicas</h3>
+      <p class="service-desc">Ventanas, puertas y fachadas en aluminio y vidrio. Soluciones de alta precisión para proyectos residenciales y corporativos.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏢</div>
+      <h3 class="service-title">Promoción Inmobiliaria</h3>
+      <p class="service-desc">Desarrollamos y comercializamos proyectos inmobiliarios propios, desde la concepción hasta la entrega de llaves.</p>
+    </div>
+    <div class="service-card" style="background: var(--blue-light); cursor: pointer;" onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">
+      <div class="service-icon" style="background: rgba(6,34,125,0.15);">💬</div>
+      <h3 class="service-title">¿Tienes un proyecto?</h3>
+      <p class="service-desc">Cuéntanos tu idea y encontramos la solución de ingeniería y arquitectura más adecuada para ti.</p>
+      <p style="color: var(--blue); font-weight: 700; font-size: 0.9rem; margin-top: 20px;">Contactar →</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="projects-header">
+    <div>
+      <p class="section-label">Portafolio</p>
+      <h2 class="section-title">Proyectos Destacados</h2>
+    </div>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=700&q=90" alt="Coopediscor" loading="lazy" />
+      <div class="project-overlay">
+        <p class="project-tag">Construcción Comercial</p>
+        <p class="project-name">Coopediscor</p>
+      </div>
+    </div>
+    <div class="project-card">
+      <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=700&q=90" alt="Corporativo 19" loading="lazy" />
+      <div class="project-overlay">
+        <p class="project-tag">Edificio Corporativo</p>
+        <p class="project-name">Corporativo 19</p>
+      </div>
+    </div>
+    <div class="project-card">
+      <img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=700&q=90" alt="Residencial ALCA I" loading="lazy" />
+      <div class="project-overlay">
+        <p class="project-tag">Residencial</p>
+        <p class="project-name">Residencial ALCA I</p>
+      </div>
+    </div>
+    <div class="project-card">
+      <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=700&q=90" alt="UASD Cotuí" loading="lazy" />
+      <div class="project-overlay">
+        <p class="project-tag">Infraestructura Educativa</p>
+        <p class="project-name">UASD Cotuí</p>
+      </div>
+    </div>
+    <div class="project-card">
+      <img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=700&q=90" alt="La Viuda" loading="lazy" />
+      <div class="project-overlay">
+        <p class="project-tag">Obra Civil</p>
+        <p class="project-name">La Viuda</p>
+      </div>
+    </div>
+    <div class="project-card" style="display:flex; align-items:center; justify-content:center; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); cursor:pointer;" onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">
+      <div style="text-align:center; padding: 24px;">
+        <p style="font-size: 2.5rem; margin-bottom: 12px; color:#fff;">+</p>
+        <p style="font-weight: 700; color: rgba(255,255,255,0.8);">Ver más proyectos</p>
+        <p style="font-size: 0.85rem; color: rgba(255,255,255,0.4); margin-top: 6px;">Contáctanos para el portafolio completo</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section id="clients">
+  <div class="clients-header">
+    <p class="section-label">Quienes confían en nosotros</p>
+    <h2 class="section-title">Nuestros Clientes</h2>
+  </div>
+  <div class="clients-track">
+    <div class="clients-list">
+      <span class="client-item"><img src="https://alduca.com.do/wp-content/uploads/elementor/thumbs/Logo-de-amadita-rf6yiy951o7fpmku7j9ig6b19qz9poq8eazgnvhsyg.jpg" alt="Amadita"></span>
+      <span class="client-item"><img src="https://alduca.com.do/wp-content/uploads/2025/11/logo-de-NHD.png" alt="BHD"></span>
+      <span class="client-item"><img src="https://alduca.com.do/wp-content/uploads/2025/11/Logo_de_bravo_-removebg-preview-1.png" alt="Bravo"></span>
+      <span class="client-item"><img src="https://alduca.com.do/wp-content/uploads/2025/11/Logo_hidalgo_-removebg-preview.png" alt="Hidalgos"></span>
+      <span class="client-item"><img src="https://alduca.com.do/wp-content/uploads/2025/11/Porsche-actual-logo-e1762992914108.png" alt="Porsche"></span>
+      <span class="client-item"><img src="https://alduca.com.do/wp-content/uploads/2025/11/Logo-corredores-alba-cavagliano.png" alt="Alba Cavagliano"></span>
+      <span class="client-item"><img src="https://alduca.com.do/wp-content/uploads/2025/11/Logo-de-corvi-.jpeg" alt="Corvi"></span>
+      <span class="client-item"><img src="https://alduca.com.do/wp-content/uploads/elementor/thumbs/Logo-de-ODESA--rf6yiz70gd0qi5v8gnww0osnf10cuds7huk4e5wjx8.png" alt="DESA"></span>
+      <span class="client-item"><img src="https://alduca.com.do/wp-content/uploads/2025/11/logo_de_auto_haus-removebg-preview-2.png" alt="AutoHaus"></span>
+      <span class="client-item"><img src="https://alduca.com.do/wp-content/uploads/2025/11/logo-mercasid-5.png" alt="MercaSID"></span>
+      <span class="client-item"><img src="https://alduca.com.do/wp-content/uploads/2025/11/Logo-de-Phynex-.png" alt="Pyhex"></span>
+      <span class="client-item"><img src="https://alduca.com.do/wp-content/uploads/2025/11/Logo-de-barna-.png" alt="Barna"></span>
+      <span class="client-item"><img src="https://alduca.com.do/wp-content/uploads/2025/11/Logo-de-la-VYUDA-4.png" alt="La Vyuda"></span>
+      <span class="client-item"><img src="https://alduca.com.do/wp-content/uploads/2025/11/Logo-de-procontratista.webp" alt="Procontratista"></span>
+      <span class="client-item"><img src="https://alduca.com.do/wp-content/uploads/2025/11/UNICARIBE-removebg-preview-e1762894339635.png" alt="Unicaribe"></span>
+      <span class="client-item"><img src="https://alduca.com.do/wp-content/uploads/2025/11/Logo-de-CEPM-1-e1764102599660.png" alt="CEPM"></span>
+      <!-- duplicado para loop infinito -->
+      <span class="client-item"><img src="https://alduca.com.do/wp-content/uploads/elementor/thumbs/Logo-de-amadita-rf6yiy951o7fpmku7j9ig6b19qz9poq8eazgnvhsyg.jpg" alt="Amadita"></span>
+      <span class="client-item"><img src="https://alduca.com.do/wp-content/uploads/2025/11/logo-de-NHD.png" alt="BHD"></span>
+      <span class="client-item"><img src="https://alduca.com.do/wp-content/uploads/2025/11/Logo_de_bravo_-removebg-preview-1.png" alt="Bravo"></span>
+      <span class="client-item"><img src="https://alduca.com.do/wp-content/uploads/2025/11/Logo_hidalgo_-removebg-preview.png" alt="Hidalgos"></span>
+      <span class="client-item"><img src="https://alduca.com.do/wp-content/uploads/2025/11/Porsche-actual-logo-e1762992914108.png" alt="Porsche"></span>
+      <span class="client-item"><img src="https://alduca.com.do/wp-content/uploads/2025/11/Logo-corredores-alba-cavagliano.png" alt="Alba Cavagliano"></span>
+      <span class="client-item"><img src="https://alduca.com.do/wp-content/uploads/2025/11/Logo-de-corvi-.jpeg" alt="Corvi"></span>
+      <span class="client-item"><img src="https://alduca.com.do/wp-content/uploads/elementor/thumbs/Logo-de-ODESA--rf6yiz70gd0qi5v8gnww0osnf10cuds7huk4e5wjx8.png" alt="DESA"></span>
+      <span class="client-item"><img src="https://alduca.com.do/wp-content/uploads/2025/11/logo_de_auto_haus-removebg-preview-2.png" alt="AutoHaus"></span>
+      <span class="client-item"><img src="https://alduca.com.do/wp-content/uploads/2025/11/logo-mercasid-5.png" alt="MercaSID"></span>
+      <span class="client-item"><img src="https://alduca.com.do/wp-content/uploads/2025/11/Logo-de-Phynex-.png" alt="Pyhex"></span>
+      <span class="client-item"><img src="https://alduca.com.do/wp-content/uploads/2025/11/Logo-de-barna-.png" alt="Barna"></span>
+      <span class="client-item"><img src="https://alduca.com.do/wp-content/uploads/2025/11/Logo-de-la-VYUDA-4.png" alt="La Vyuda"></span>
+      <span class="client-item"><img src="https://alduca.com.do/wp-content/uploads/2025/11/Logo-de-procontratista.webp" alt="Procontratista"></span>
+      <span class="client-item"><img src="https://alduca.com.do/wp-content/uploads/2025/11/UNICARIBE-removebg-preview-e1762894339635.png" alt="Unicaribe"></span>
+      <span class="client-item"><img src="https://alduca.com.do/wp-content/uploads/2025/11/Logo-de-CEPM-1-e1764102599660.png" alt="CEPM"></span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-info">
+    <p class="section-label">Hablemos</p>
+    <h2 class="section-title">¿Tienes un proyecto en mente?</h2>
+    <p class="section-subtitle">Cuéntanos sobre tu proyecto y un especialista te contactará en menos de 24 horas con una propuesta inicial.</p>
+    <div class="contact-details">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <p class="contact-item-label">Dirección</p>
+          <p class="contact-item-value">Ave. Olof Palme esq. Cul-de-Sac 4 #5<br />Santo Domingo, D.N.</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <p class="contact-item-label">Teléfono</p>
+          <p class="contact-item-value"><a href="tel:8092361810" style="color:inherit;text-decoration:none;">809-236-1810</a></p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <p class="contact-item-label">Email</p>
+          <p class="contact-item-value"><a href="mailto:info@alduca.com.do" style="color:inherit;text-decoration:none;">info@alduca.com.do</a></p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div>
+          <p class="contact-item-label">Redes Sociales</p>
+          <p class="contact-item-value">
+            <a href="https://instagram.com/alducasrl" target="_blank" style="color:#6fa3ff;text-decoration:none;">@alducasrl</a> en Instagram y Facebook
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <form class="contact-form" onsubmit="handleSubmit(event)">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required />
+      </div>
+      <div class="form-group">
+        <label for="empresa">Empresa</label>
+        <input type="text" id="empresa" name="empresa" placeholder="Opcional" />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="tu@email.com" required />
+      </div>
+      <div class="form-group">
+        <label for="telefono">Teléfono</label>
+        <input type="tel" id="telefono" name="telefono" placeholder="809-000-0000" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="servicio">Servicio de interés</label>
+      <select id="servicio" name="servicio">
+        <option value="" disabled selected>Selecciona un servicio</option>
+        <option value="civil">Construcciones Civiles</option>
+        <option value="arquitectura">Diseño Arquitectónico</option>
+        <option value="ligeras">Construcciones Ligeras</option>
+        <option value="metalicas">Estructuras Metálicas</option>
+        <option value="inmobiliaria">Promoción Inmobiliaria</option>
+        <option value="otro">Otro</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="mensaje">Cuéntanos sobre tu proyecto</label>
+      <textarea id="mensaje" name="mensaje" placeholder="Describe brevemente tu proyecto, ubicación y alcance aproximado..." required></textarea>
+    </div>
+    <button type="submit" class="form-submit">Enviar Solicitud</button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ALD<span>U</span>CA, S.R.L.</div>
+  <p class="footer-copy">© 2026 ALDUCA, S.R.L. — Santo Domingo, República Dominicana</p>
+  <ul class="footer-links">
+    <li><a href="#about">Nosotros</a></li>
+    <li><a href="#services">Servicios</a></li>
+    <li><a href="#projects">Proyectos</a></li>
+    <li><a href="#contact">Contacto</a></li>
+  </ul>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Mobile menu
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileClose = document.getElementById('mobileClose');
+
+  hamburgerBtn.addEventListener('click', () => {
+    mobileMenu.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+
+  function closeMobileMenu() {
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  mobileClose.addEventListener('click', closeMobileMenu);
+
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', closeMobileMenu);
+  });
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = '¡Mensaje enviado!';
+    btn.style.background = '#e8f0ff';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Enviar Solicitud';
+      btn.style.background = '';
+      btn.disabled = false;
+      e.target.reset();
+    }, 3000);
+  }
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.service-card, .project-card, .contact-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(22px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
